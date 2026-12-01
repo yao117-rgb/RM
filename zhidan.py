@@ -1,33 +1,28 @@
-class DamageTest:
- def __init__(self, select_num):
-        self.num = select_num
-        # 数字 -> 对应函数，写在这里
-        self.func_map = {
-            1: self.func_a,
-            2: self.func_b,
-            3: self.func_c
-        }#在外面加上while就可以循环，只要True就一直循环,在循环的时候INIT只会执行一次
- class func_a:
+#在外面加上while就可以循环，只要True就一直循环,在循环的时候INIT只会执行一次
+class NormalBullet:
     
-    def __init__(self,bullet_element,speed,amount,hp):
-        self.element=bullet_element
-        self.speed=speed
-        self.amount=amount
-        self.hp=hp
+    def __init__(self, x, y, damage, speed):
+        self.x = x          # 当前X坐标
+        self.y = y          # 所在行（Y坐标）
+        self.damage = damage # 伤害值
+        self.speed = speed   # 飞行速度
+        self.alive = True    # 子弹是否存活（击中后消失）
+
+    def update(self):
+        # 每帧让子弹向右飞行（假设僵尸从右边来）
+        self.x += self.speed
         
-        print("子弹元素为：",self.element,"子弹速度为：",self.speed,"一次发射的子弹数量为：",self.amount,"单伤：",self.hp)
-    def update(self,col_x):
-        self.col=col_x
-        self.alive=True
-        self.exploded=False           
-        if not self.alive:
-         return
-        self.col+=self.speed
-        if self.col>=10:
-            self.alive=False
-            return
-        self.update()
- class func_b:
+    def hit(self, zombie):
+        # 简单的碰撞检测：如果子弹X坐标碰到僵尸X坐标，且在同一行
+        if self.x >= zombie.col_y and self.y == getattr(zombie,'y,',2): # 注意这里你之前僵尸代码里col_y似乎是X轴
+            zombie.hp -= self.damage
+            self.alive = False # 子弹消失
+            print(f"💥 子弹击中僵尸！僵尸剩余血量: {zombie.hp}")
+            if zombie.hp<=0:
+                print("wu")
+            return True
+        return False
+class func_b:
     def __init__(self,centre_x,boom_scale,hp,zombie_x_list):
         self.boom_scale=boom_scale
         self.centre=centre_x
@@ -38,12 +33,12 @@ class DamageTest:
         self.exploded=False
         zombie_x_list=[]
         for z_x in zombie_x_list:
-            if self.centre_x==z_x:
+            if self.centre_x==z_x:#接触及爆炸
                 self.exploded=True
         if not self.alive:
-            self.esploded(zombie_x_list)
+            self.esploded(zombie_x_list)#循环
         
- class func_c:
+class func_c:
     def __init__(self,centre_x,hp,zombie_x_list):
         self.centre=centre_x
         self.hp=hp

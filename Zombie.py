@@ -28,4 +28,4 @@ class Zombie:
     if time.time()-self.last_spawn_time>=self.attack_CD:
       now=time.time()
       self.ave= True
-      amount = random.randint(1.10)
+      amount = random.randint(1,10)#随即
